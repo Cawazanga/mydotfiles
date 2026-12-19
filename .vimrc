@@ -1,8 +1,10 @@
+syntax on
 set hidden 
  
 
 call plug#begin('~/.vim/plugged')
 
+Plug 'Airbus5717/c3.vim'
 Plug 'bmeneg/coc-perl'
 Plug 'mg979/vim-visual-multi', {'branch': 'master'}
 Plug 'preservim/nerdtree'
@@ -60,12 +62,12 @@ inoremap <expr> <S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
 
 inoremap <expr> <cr> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
 
+
 syntax on
 filetype plugin indent on
 set tabstop=4
 set shiftwidth=4
 set expandtab
-set guifont=Iosevka\ 20
 set guioptions-=m
 set guioptions-=T
 "set noesckeys
@@ -76,7 +78,6 @@ set smartcase
 set incsearch
 set cinoptions=l1
 set modeline
-set keymap=russian-jcukenwin
 set iminsert=0
 set imsearch=0
 set autoindent
@@ -84,7 +85,7 @@ set autoindent
 "colorscheme gruvbox
 
 set background=dark
-colorscheme retrobox
+colorscheme slate
 
 let g:airline#extensions#tabline#enabled = 1
 let g:airline#extensions#tabline#show_buffers = 1
@@ -229,6 +230,39 @@ function! HelpOwnCommand() abort
     
 endfunction
 
+function! RCThemeMode () abort
+
+" my config syn .. begin
+syntax enable
+
+highlight clear
+if exists("syntax_on")
+  syntax reset
+endif
+
+highlight Normal ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
+
+highlight Comment ctermfg=1 cterm=NONE guifg=#8f8f8f gui=NONE
+
+highlight Keyword     ctermfg=2 guifg=#ffbf00
+highlight Statement   ctermfg=2 guifg=#ffbf00
+highlight Conditional ctermfg=2 guifg=#ffbf00
+highlight Repeat      ctermfg=2 guifg=#ffbf00
+
+highlight Constant ctermfg=3 guifg=#ffbf00
+highlight Type     ctermfg=3 guifg=#ffbf00
+highlight Boolean  ctermfg=3 guifg=#ffbf00
+highlight Number   ctermfg=3 guifg=#0000bb
+highlight Function ctermfg=9 guifg=#bfbfbf
+highlight Operator ctermfg=9 guifg=#a00911
+
+highlight link Identifier Normal
+highlight link PreProc    Normal
+highlight link Special    Normal
+"my config syn .. end
+
+endfunction
+
 "my commands
 command! Q q!
 command! -nargs=* Gb call Gb(<q-args>)
@@ -240,6 +274,8 @@ command! HOC call HelpOwnCommand()
 command! TFA call TestForAlt()
 command! -nargs=* OTFN call OpenTabFromName()
 command! ATT call ToggleAirlineTabline()
+
+command! RCTM call RCThemeMode()
 " inoremap <expr> ? col('.') == 1 <bar><bar> getline('.')[col('.')-2] =~ '\s' ? "\<Esc>" : "?"
 " vnoremap ? <Esc>
 " nnoremap <C-h><Esc> :ATT<CR>
@@ -252,3 +288,8 @@ nnoremap <M-c> :CCfc<CR>
 nnoremap <M-t> :OTFN<CR>
 nnoremap <M-h> :HOC<CR>
 tnoremap <M-w> <C-\><C-n>
+
+nmap <silent> gd <Plug>(coc-definition)
+nmap <silent> gy <Plug>(coc-type-definition)
+nmap <silent> gi <Plug>(coc-implementation)
+nmap <silent> gr <Plug>(coc-references)
